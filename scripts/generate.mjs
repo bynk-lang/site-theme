@@ -90,6 +90,7 @@ const SCOPES = {
   "syn-number": ["constant.numeric", "constant.language", "constant.character.escape"],
   "syn-comment": ["comment", "punctuation.definition.comment"],
   "syn-capability": ["entity.name.function.decorator", "support.function.predicate"],
+  "syn-interpolation": ["meta.embedded.interpolation.bynk"],
 };
 
 export function renderCodeTheme(tokens, theme) {

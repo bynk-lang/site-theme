@@ -257,3 +257,39 @@ test("the grammar highlights a field's `replaces` clause, and only there", async
     assert.ok(!highlighted(line), `expected \`replaces\` to stay an identifier in: ${line}`);
   }
 });
+
+test("the grammar has the typed-HTML rules, and `template` is contextual (bynk#3927)", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const grammar = JSON.parse(await readFile(new URL("../grammars/bynk.tmLanguage.json", import.meta.url), "utf8"));
+  const strings = grammar.repository.strings.patterns;
+  const triple = strings.find((r) => r.begin === "\\b(html\"\"\")[ \\t]*$");
+  const single = strings.find((r) => r.begin === "\\b(html\")");
+  assert.ok(triple && single, "both html fragment rules are at the head of #strings");
+  assert.equal(strings.indexOf(triple), 0);
+  assert.equal(strings.indexOf(single), 1);
+  assert.equal(triple.beginCaptures["1"].name, "string.quoted.triple.html-fragment.bynk");
+  assert.equal(single.beginCaptures["1"].name, "string.quoted.double.html-fragment.bynk");
+  const bodies = [triple.patterns[0], single];
+  for (const body of bodies) {
+    assert.ok(body.contentName.includes("meta.embedded.html-fragment.bynk"));
+    assert.deepEqual(body.patterns.map((p) => p.include), ["#string-escape", "#interpolation", "text.html.basic"]);
+  }
+  assert.equal(grammar.repository.interpolation.name, "meta.embedded.interpolation.bynk");
+
+  const rule = JSON.stringify(grammar).match(/"match":"(\\\\btemplate\\\\b[^"]*)"/);
+  const template = new RegExp(JSON.parse(`"${rule[1]}"`));
+  assert.ok(template.test("template page: PageFields = \"pages/page.html\""));
+  assert.ok(!template.test("let template = 1"));
+  assert.ok(!template.test("template.render(x)"));
+});
+
+test("the code themes colour a string's `\\(…)` hole (bynk#3927)", async () => {
+  const { readFile } = await import("node:fs/promises");
+  for (const theme of THEMES) {
+    const json = JSON.parse(await readFile(new URL(`../themes/bynk-${theme}.json`, import.meta.url), "utf8"));
+    const rule = json.tokenColors.find((r) => [].concat(r.scope ?? []).includes("meta.embedded.interpolation.bynk"));
+    assert.ok(rule, `${theme}: a rule for the interpolation scope`);
+    const token = tokens.color.tokens.find((t) => t.name === "syn-interpolation");
+    assert.equal(rule.settings.foreground, valueIn(token, theme));
+  }
+});

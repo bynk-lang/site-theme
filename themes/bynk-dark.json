@@ -88,6 +88,15 @@
       }
     },
     {
+      "name": "syn-interpolation",
+      "scope": [
+        "meta.embedded.interpolation.bynk"
+      ],
+      "settings": {
+        "foreground": "#d0a6f5"
+      }
+    },
+    {
       "name": "documentation comments",
       "scope": [
         "comment.block.documentation",
