@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2
+
+- **The grammar highlights typed HTML** (bynk-lang/bynk#3927, bynk-lang/bynk#4717). `template` is a keyword in a `template name: Fields = "path"` declaration, and `html"…"` and `html"""…"""` are strings whose body is HTML (`text.html.basic`) with `\(…)` holes, scoped `string.quoted.{double,triple}.html-fragment.bynk` and `meta.embedded.html-fragment.bynk`. An identifier named `template` or `html` stays ordinary.
+- **The code themes colour a `\(…)` hole.** A new token, `syn-interpolation` (in both themes), colours `meta.embedded.interpolation.bynk`, in typed fragments and in ordinary strings alike. It is additive: `--bynk-syn-interpolation` is a new custom property.
+
 ## 0.4.1
 
 - **The grammar highlights a field's `replaces` clause** (`name: T replaces old`, `store seen: Cell[T] replaces old`) as a keyword, as the tree-sitter queries and the language server already do (bynk-lang/bynk#3793, bynk-lang/bynk#4484). It stays an ordinary identifier elsewhere, and `agent New replaces Old` is unchanged.
