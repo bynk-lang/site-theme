@@ -283,6 +283,56 @@ test("the grammar has the typed-HTML rules, and `template` is contextual (bynk#3
   assert.ok(!template.test("template.render(x)"));
 });
 
+test("a declaration keyword is coloured only where it is one (bynk#5091)", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const grammar = JSON.parse(await readFile(new URL("../grammars/bynk.tmLanguage.json", import.meta.url), "utf8"));
+  const rules = grammar.repository.keywords.patterns
+    .filter((rule) => typeof rule.match === "string")
+    .map((rule) => new RegExp(rule.match, "g"));
+  // Whether some keyword rule's match covers the `nth` occurrence of `word` in `line`.
+  const keyword = (line, word, nth = 0) => {
+    const at = [...line.matchAll(new RegExp(`\\b${word}\\b`, "g"))][nth].index;
+    return rules.some((re) => [...line.matchAll(re)].some((m) => m.index <= at && at < m.index + m[0].length));
+  };
+  for (const [line, word] of [
+    ["context shop {", "context"],
+    ["commons shop.kit for tests", "commons"],
+    ["\tactor User { auth = Bearer(secret = \"S\") }", "actor"],
+    ["\tagent Cart {", "agent"],
+    ["\tremoved agent Old", "agent"],
+    ["\tservice api from http {", "service"],
+    ["\tservice api from http {", "http"],
+    ["\tservice jobs from queue(\"jobs\") {", "queue"],
+    ["\tcapability Sessions = Kv", "capability"],
+    ["\texports transparent { Order }", "transparent"],
+    ["\texports capability { Crypto }", "capability"],
+    ["\texports { Order }", "exports"],
+    ["\tinvariant bounded: n >= 0", "invariant"],
+    ["\tcase \"adds an item\" {", "case"],
+    ["\t\ton call addItem(item: Item) -> Effect[Int] {", "on"],
+    ["\ton event(e: Placed) -> Effect[()] {", "event"],
+    ["commons", "commons"],
+  ]) {
+    assert.ok(keyword(line, word), `expected \`${word}\` to be a keyword in: ${line}`);
+  }
+  for (const [line, word, nth] of [
+    ["\t\tlet service = route.service", "service"],
+    ["\t\tlet queue = http + 1", "http"],
+    ["\t\tagent + 1", "agent"],
+    ["\t\tmatch actor {", "actor"],
+    ["\t\txs.map((uses) => uses + 1)", "uses", 1],
+    ["\t\tSome(adapter) => adapter", "adapter", 1],
+    ["\t\tRoute { service, agent }", "service"],
+    ["\t\tcapability is Some(_)", "capability"],
+    ["\t\ttransparent", "transparent"],
+    ["\t\tlet on = event + 1", "event"],
+    ["\tfn transition(x: Int) -> Int { x }", "transition"],
+    ["\t\tmatch event {", "event"],
+  ]) {
+    assert.ok(!keyword(line, word, nth), `expected \`${word}\` to stay an identifier in: ${line}`);
+  }
+});
+
 test("the code themes colour a string's `\\(…)` hole (bynk#3927)", async () => {
   const { readFile } = await import("node:fs/promises");
   for (const theme of THEMES) {
