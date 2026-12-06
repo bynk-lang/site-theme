@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.3
+
+- **The grammar colours a declaration keyword only where it is one** (bynk-lang/bynk#5091, bynk-lang/site-theme#10). Bynk now reserves `actor`, `adapter`, `agent`, `binding`, `capability`, `commons`, `consumes`, `context`, `cron`, `exports`, `http`, `invariant`, `property`, `provides`, `queue`, `service`, `transition`, `transparent` and `uses`, like `asset`, `case`, `const`, `embed`, `event`, `messages`, `on` and `suite` before them, only where they open a unit or an item. Elsewhere they are ordinary names. Each is now a keyword only when a name or a string follows it (`service api`, `case "…"`, `exports transparent`), and in its named positions: `from http|cron|queue`, `exports capability`, `exports { … }`, `on event(…)`, and a unit keyword in the first column. `let service = route.service`, `Some(agent) => agent` and `fn transition(…)` are no longer coloured as declarations. The words reserved everywhere (`type`, `fn`, `if`, `let`, …) are unchanged. The grammar is ahead of bynk-lang/vscode-bynk's, which needs the same change.
+
 ## 0.4.2
 
 - **The grammar highlights typed HTML** (bynk-lang/bynk#3927, bynk-lang/bynk#4717). `template` is a keyword in a `template name: Fields = "path"` declaration, and `html"…"` and `html"""…"""` are strings whose body is HTML (`text.html.basic`) with `\(…)` holes, scoped `string.quoted.{double,triple}.html-fragment.bynk` and `meta.embedded.html-fragment.bynk`. An identifier named `template` or `html` stays ordinary.
