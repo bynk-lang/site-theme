@@ -326,6 +326,9 @@ test("a declaration keyword is coloured only where it is one (bynk#5091)", async
     ["\t\tcapability is Some(_)", "capability"],
     ["\t\ttransparent", "transparent"],
     ["\t\tlet on = event + 1", "event"],
+    ["\t\tif on is Some(_) { 1 } else { 2 }", "on"],
+    ["\t\ton as Int", "on"],
+    ["\t\texpect on matches Some(_)", "on"],
     ["\tfn transition(x: Int) -> Int { x }", "transition"],
     ["\t\tmatch event {", "event"],
   ]) {

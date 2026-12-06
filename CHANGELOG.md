@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.4
+
+- **`on` stays a name before an operator word** (bynk-lang/vscode-bynk#343). The `on` rule coloured `on` before any identifier, so `if on is Some(_)`, `on as Int` and `expect on matches …` showed it as a keyword. It now excludes `is`, `as`, `implies`, `where`, `else`, `matches` and `faults`, as the declaration-keyword rule does. `on call`, `on GET(…)` and `on message` are unchanged.
+
 ## 0.4.3
 
 - **The grammar colours a declaration keyword only where it is one** (bynk-lang/bynk#5091, bynk-lang/site-theme#10). Bynk now reserves `actor`, `adapter`, `agent`, `binding`, `capability`, `commons`, `consumes`, `context`, `cron`, `exports`, `http`, `invariant`, `property`, `provides`, `queue`, `service`, `transition`, `transparent` and `uses`, like `asset`, `case`, `const`, `embed`, `event`, `messages`, `on` and `suite` before them, only where they open a unit or an item. Elsewhere they are ordinary names. Each is now a keyword only when a name or a string follows it (`service api`, `case "…"`, `exports transparent`), and in its named positions: `from http|cron|queue`, `exports capability`, `exports { … }`, `on event(…)`, and a unit keyword in the first column. `let service = route.service`, `Some(agent) => agent` and `fn transition(…)` are no longer coloured as declarations. The words reserved everywhere (`type`, `fn`, `if`, `let`, …) are unchanged. The grammar is ahead of bynk-lang/vscode-bynk's, which needs the same change.
