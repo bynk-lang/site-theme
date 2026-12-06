@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.5
+
+- **The `on` rule's comment names the rule it shares exclusions with** (the declaration-keyword rule), instead of "the rule above", which was the `from http|cron|queue` rule. No change to how anything is coloured. The same wording is in bynk-lang/vscode-bynk#343.
+
 ## 0.4.4
 
 - **`on` stays a name before an operator word** (bynk-lang/vscode-bynk#343). The `on` rule coloured `on` before any identifier, so `if on is Some(_)`, `on as Int` and `expect on matches …` showed it as a keyword. It now excludes `is`, `as`, `implies`, `where`, `else`, `matches` and `faults`, as the declaration-keyword rule does. `on call`, `on GET(…)` and `on message` are unchanged.
