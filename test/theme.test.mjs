@@ -336,6 +336,52 @@ test("a declaration keyword is coloured only where it is one (bynk#5091)", async
   }
 });
 
+test("`seed`, `raw` and `at` are coloured only inside a seed statement (bynk#5157)", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const grammar = JSON.parse(await readFile(new URL("../grammars/bynk.tmLanguage.json", import.meta.url), "utf8"));
+  const rules = grammar.repository.keywords.patterns
+    .filter((rule) => typeof rule.match === "string")
+    .map((rule) => new RegExp(rule.match, "g"));
+  // Whether some keyword rule's match covers the `nth` occurrence of `word` in `line`.
+  const keyword = (line, word, nth = 0) => {
+    const at = [...line.matchAll(new RegExp(`\\b${word}\\b`, "g"))][nth].index;
+    return rules.some((re) => [...line.matchAll(re)].some((m) => m.index <= at && at < m.index + m[0].length));
+  };
+  for (const [line, word] of [
+    ['\t\tseed Cart("c1") raw "{}"', "seed"],
+    ['\t\tseed Cart("c1") raw "{}"', "raw"],
+    ['\t\tseed shop.carts.Cart("c1") raw "{}"', "seed"],
+    ['\t\tseed shop.carts.Cart("c1") raw "{}"', "raw"],
+    ['\t\tseed Cart("c1") raw', "raw"],
+    ['\t\tseed Cart("c1") at 1 { owner: "ann" }', "seed"],
+    ['\t\tseed Cart("c1") at 1 { owner: "ann" }', "at"],
+    ['\t\tseed shop.carts.Cart("c1") at 12 {', "at"],
+    ['seed Cart("c1") at 1', "at"],
+  ]) {
+    assert.ok(keyword(line, word), `expected \`${word}\` to be a keyword in: ${line}`);
+  }
+  for (const [line, word, nth] of [
+    ["\t\tlet seed = 7", "seed"],
+    ["\t\tlet next = seed.next()", "seed"],
+    ["\t\tseed.next()", "seed"],
+    ["\t\tseed is Some(_)", "seed"],
+    ["\t\tseed + 1", "seed"],
+    ["\t\tseed(1)", "seed"],
+    ["\t\tlet r = f(seed)", "seed"],
+    ["\t\tlet raw = body", "raw"],
+    ["\t\traw.length()", "raw"],
+    ["\t\tlet r = f(raw)", "raw"],
+    ['\t\tlet r = f(x) + raw', "raw"],
+    ["\t\tlet at = 3", "at"],
+    ["\t\tat + 1", "at"],
+    ["\t\tlet r = f(at)", "at"],
+    ["\t\tlet r = f(x) + at", "at"],
+    ['\t\tseed Cart("c1") raw "{}"', "Cart"],
+  ]) {
+    assert.ok(!keyword(line, word, nth), `expected \`${word}\` to stay an identifier in: ${line}`);
+  }
+});
+
 test("the code themes colour a string's `\\(…)` hole (bynk#3927)", async () => {
   const { readFile } = await import("node:fs/promises");
   for (const theme of THEMES) {
