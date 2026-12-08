@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.6
+
+- **The grammar highlights a test case's `seed` statement** (bynk-lang/bynk#5157). `seed` is a keyword as the first word of a line, before an instance (`seed Cart("c1") …`, `seed shop.carts.Cart("c1") …`). `raw` (the stored record as JSON text) and `at` (the schema version of a typed record, `seed Cart("c1") at 1 { … }`) are keywords only straight after the instance's closing parenthesis, so all three stay ordinary identifiers everywhere else (`let seed = 7`, `seed.next()`, `f(raw)`, `at + 1`). The grammar is ahead of bynk-lang/vscode-bynk's, which needs the same rules.
+
 ## 0.4.5
 
 - **The `on` rule's comment names the rule it shares exclusions with** (the declaration-keyword rule), instead of "the rule above", which was the `from http|cron|queue` rule. No change to how anything is coloured. The same wording is in bynk-lang/vscode-bynk#343.
