@@ -312,8 +312,8 @@
           }
         },
         {
-          "comment": "bynk-lang/bynk#5157: `raw` is a CONTEXTUAL keyword in a `seed` statement, introducing the stored record as JSON text. It is highlighted only straight after the instance's closing `)` and before a string (or the end of the line), which no other construct allows, so `raw` stays an ordinary identifier elsewhere (`let raw = body`, `raw.length()`, `f(raw)`). The look-behind and the whitespace are outside the capture, so only the word is coloured.",
-          "match": "(?<=\\))\\s+(raw)\\b(?=\\s*(?:\"|$))",
+          "comment": "bynk-lang/bynk#5157: `raw` is a CONTEXTUAL keyword in a `seed` statement, introducing the stored record as JSON text. It is highlighted only straight after the instance's closing `)` and before a string, a raw string (`r\"…\"`, `r#\"…\"#`, `r\"\"\"…`) or the end of the line, which no other construct allows, so `raw` stays an ordinary identifier elsewhere (`let raw = body`, `raw.length()`, `f(raw)`). The look-behind and the whitespace are outside the capture, so only the word is coloured.",
+          "match": "(?<=\\))\\s+(raw)\\b(?=\\s*(?:r#*\"|\"|$))",
           "captures": {
             "1": { "name": "keyword.control.bynk" }
           }
