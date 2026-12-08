@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.7
+
+- **`raw` is a keyword before a raw string** (bynk-lang/bynk#5157). In a `seed` statement the `raw` rule looked ahead for a `"` or the end of the line, so `seed Cart("c1") raw r"{\"id\":1}"`, `raw r#"…"#` and `raw r"""json` left `raw` uncoloured, although a raw string is a natural way to write the JSON payload. The look-ahead now also accepts `r`, any number of `#`, and a `"`. `raw` stays an ordinary identifier everywhere else. The same change is in bynk-lang/vscode-bynk#355.
+
 ## 0.4.6
 
 - **The grammar highlights a test case's `seed` statement** (bynk-lang/bynk#5157). `seed` is a keyword as the first word of a line, before an instance (`seed Cart("c1") …`, `seed shop.carts.Cart("c1") …`). `raw` (the stored record as JSON text) and `at` (the schema version of a typed record, `seed Cart("c1") at 1 { … }`) are keywords only straight after the instance's closing parenthesis, so all three stay ordinary identifiers everywhere else (`let seed = 7`, `seed.next()`, `f(raw)`, `at + 1`). The grammar is ahead of bynk-lang/vscode-bynk's, which needs the same rules.
