@@ -283,6 +283,28 @@ test("the grammar has the typed-HTML rules, and `template` is contextual (bynk#3
   assert.ok(!template.test("template.render(x)"));
 });
 
+test("the grammar has the sql-prefix rules after the html ones (bynk#5500)", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const grammar = JSON.parse(await readFile(new URL("../grammars/bynk.tmLanguage.json", import.meta.url), "utf8"));
+  const strings = grammar.repository.strings.patterns;
+  const triple = strings.find((r) => r.begin === "\\b(sql\"\"\")[ \\t]*$");
+  const single = strings.find((r) => r.begin === "\\b(sql\")");
+  assert.ok(triple && single, "both sql-prefix rules are in #strings");
+  assert.equal(strings.indexOf(triple), 2);
+  assert.equal(strings.indexOf(single), 3);
+  assert.equal(triple.beginCaptures["1"].name, "string.quoted.triple.sql-string.bynk");
+  assert.equal(single.beginCaptures["1"].name, "string.quoted.double.sql-string.bynk");
+  for (const body of [triple.patterns[0], single]) {
+    assert.ok(body.contentName.includes("meta.embedded.sql-string.bynk"));
+    assert.deepEqual(body.patterns.map((p) => p.include), ["#string-escape", "#interpolation", "#sql-strings", "source.sql"]);
+  }
+  const open = new RegExp(triple.begin);
+  assert.ok(open.test('sql"""'));
+  assert.ok(!open.test('"""sql'), "a language tag is not the prefix");
+  assert.ok(!new RegExp(single.begin).test('sql "x"'), "`sql` before a space is an identifier");
+  assert.ok(!new RegExp(single.begin).test('mysql"x"'), "a longer name ending in sql is an identifier");
+});
+
 test("a declaration keyword is coloured only where it is one (bynk#5091)", async () => {
   const { readFile } = await import("node:fs/promises");
   const grammar = JSON.parse(await readFile(new URL("../grammars/bynk.tmLanguage.json", import.meta.url), "utf8"));

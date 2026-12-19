@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.8
+
+- **The grammar highlights the `sql` string prefix** (bynk-lang/bynk#5500). `sql"…"` and `sql"""…"""` are strings whose body is SQL (`source.sql`) with `\(…)` holes, shaped as the `html` rules: scoped `string.quoted.{double,triple}.sql-string.bynk`, and the body carries `meta.embedded.sql-string.bynk` as well as the scopes a `"""sql` body has, so a theme can tell a prefixed statement from a tagged one. `sql "x"` with a space is an identifier and a string, and `"""sql` stays a language tag. The same rules are in bynk-lang/vscode-bynk#407.
+
 ## 0.4.7
 
 - **`raw` is a keyword before a raw string** (bynk-lang/bynk#5157). In a `seed` statement the `raw` rule looked ahead for a `"` or the end of the line, so `seed Cart("c1") raw r"{\"id\":1}"`, `raw r#"…"#` and `raw r"""json` left `raw` uncoloured, although a raw string is a natural way to write the JSON payload. The look-ahead now also accepts `r`, any number of `#`, and a `"`. `raw` stays an ordinary identifier everywhere else. The same change is in bynk-lang/vscode-bynk#355.
