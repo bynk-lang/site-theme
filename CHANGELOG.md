@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.9
+
+- **The footer no longer calls Bynk pre-1.0.** The strip now reads "Bynk evolves in small, spec-first increments." Publish it, and move the sites to it, once Bynk 1.0.0 is released.
+- **The header links Packages** (packages.bynk-lang.dev) beside Playground, on a window at least 72rem wide, and the site map lists it in Examples.
+
 ## 0.4.8
 
 - **The grammar highlights the `sql` string prefix** (bynk-lang/bynk#5500). `sql"…"` and `sql"""…"""` are strings whose body is SQL (`source.sql`) with `\(…)` holes, shaped as the `html` rules: scoped `string.quoted.{double,triple}.sql-string.bynk`, and the body carries `meta.embedded.sql-string.bynk` as well as the scopes a `"""sql` body has, so a theme can tell a prefixed statement from a tagged one. `sql "x"` with a space is an identifier and a string, and `"""sql` stays a language tag. The same rules are in bynk-lang/vscode-bynk#407.
