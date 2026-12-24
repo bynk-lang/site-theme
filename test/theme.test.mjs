@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 import { outputs, loadTokens, valueIn } from "../scripts/generate.mjs";
-import { navFor, sectionFor, siteMapFor, SITE_MAP, PLAYGROUND } from "../nav.js";
+import { navFor, sectionFor, siteMapFor, SITE_MAP, OTHER_SITES } from "../nav.js";
 import bynkSiteTheme, { bynkLanguage, SEARCH_LABEL } from "../index.js";
 
 test("generated files are up to date", () => {
@@ -95,10 +95,12 @@ test("the header lists the three documentation surfaces, then the blog", () => {
   assert.equal(navFor("/by-example/snippets/opaque-type/").find((l) => l.current)?.label, "Examples");
 });
 
-test("the playground stands apart from the sections, as an external link", () => {
-  assert.equal(PLAYGROUND.href, "https://playground.bynk-lang.dev");
-  assert.equal(PLAYGROUND.external, true);
-  assert.ok(!navFor("/").some((l) => l.label === "Playground"));
+test("packages and the playground stand apart from the sections, as external links", () => {
+  assert.deepEqual(OTHER_SITES, [
+    { label: "Packages", href: "https://packages.bynk-lang.dev", external: true },
+    { label: "Playground", href: "https://playground.bynk-lang.dev", external: true },
+  ]);
+  for (const { label } of OTHER_SITES) assert.ok(!navFor("/").some((l) => l.label === label));
 });
 
 test("an origin makes the header's and the site map's links absolute", () => {
@@ -107,6 +109,7 @@ test("an origin makes the header's and the site map's links absolute", () => {
   const map = siteMapFor({ origin: "https://bynk-lang.org" }).flatMap((c) => c.links);
   assert.equal(map.find((l) => l.label === "Changelog")?.href, "https://bynk-lang.org/reference/releases/");
   assert.equal(map.find((l) => l.label === "Playground")?.href, "https://playground.bynk-lang.dev");
+  assert.equal(map.find((l) => l.label === "Packages")?.href, "https://packages.bynk-lang.dev");
 });
 
 test("the site map has the mockup's four columns, each link a site path or an external URL", () => {

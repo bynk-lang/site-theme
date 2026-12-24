@@ -114,7 +114,7 @@ bynkSiteTheme({
 
 - **The header:**
   - On the left, the wordmark and the sections: Book, Examples, Reference and Blog.
-  - On the right, search, Playground ↗, the social links and the theme menu. A feed (`rss`) social link is left out, so the header is the same on every site; the feed is still announced in the `<head>`, and a site links it in its pages.
+  - On the right, search, Packages ↗ (on a window at least 72rem wide), Playground ↗, the social links and the theme menu. A feed (`rss`) social link is left out, so the header is the same on every site; the feed is still announced in the `<head>`, and a site links it in its pages.
   - The search button reads "Search docs and blog", since each site's search covers both. It opens with `/` as well as Ctrl/⌘ K.
 - **The footer:** Starlight's own footer (edit link, previous and next) stays in `<main>`. After `<main>`, every page ends with the page's `<footer>` landmark: the site map where `siteMap` asks for it, then a strip with the mark, "Bynk is pre-1.0 and evolving in small, spec-first increments." and the `licence` line. The theme overrides `PageFrame` to put it there.
 - **The site map:** four columns, Learn, Examples, Reference and Project, as the home page's mockup draws them, on the pages `siteMap` names.
