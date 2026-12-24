@@ -24,9 +24,14 @@ export const NAV_LINKS = [
 /** @type {NavLink[]} */
 export const SECTIONS = [...NAV_LINKS, { label: "Project", path: "/project/" }];
 
-/** The playground: another site, not a section, so it sits apart from the
- *  sections, with an external-link mark. */
+/** The package site and the playground: other sites, not sections, so they sit
+ *  apart from the sections, each with an external-link mark. */
+export const PACKAGES = { label: "Packages", href: "https://packages.bynk-lang.dev", external: true };
 export const PLAYGROUND = { label: "Playground", href: "https://playground.bynk-lang.dev", external: true };
+
+/** The other Bynk sites the header links, in order. */
+/** @type {{ label: string, href: string, external: boolean }[]} */
+export const OTHER_SITES = [PACKAGES, PLAYGROUND];
 
 /** The site map's columns, as the home page's footer shows them. */
 /** @type {{ title: string, links: NavLink[] }[]} */
@@ -45,6 +50,7 @@ export const SITE_MAP = [
     links: [
       { label: "Snippets", path: "/by-example/#snippets" },
       { label: "Projects", path: "/by-example/#projects" },
+      PACKAGES,
       PLAYGROUND,
     ],
   },
