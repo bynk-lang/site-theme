@@ -2,7 +2,8 @@
 
 ## 0.4.9
 
-- **The footer no longer calls Bynk pre-1.0.** The strip now reads "Bynk evolves in small, spec-first increments." Publish it, and move the sites to it, once Bynk 1.0.0 is tagged.
+- **The footer no longer calls Bynk pre-1.0.** The strip now reads "Bynk evolves in small, spec-first increments." Publish it, and move the sites to it, once Bynk 1.0.0 is released.
+- **The header links Packages** (packages.bynk-lang.dev) beside Playground, on a window at least 72rem wide, and the site map lists it in Examples.
 
 ## 0.4.8
 
